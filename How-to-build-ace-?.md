@@ -1,9 +1,9 @@
 # Why 4 repos ?
 
 - `datacamp/ace` is the fork of the ace editor, this is the sources of ace itself
-- `datacamp/ace-builds` is the build of `datacamp/ace`, this contains the packaged version of `datacamp/ace`
-- `datacamp/brace` is a the browser compatible version of `datacamp/ace`, it relies on `datacamp/ace-builds` and browserify it.
-- `datacamp/react-ace` is a react wrapper around `datacamp/brace`, it simply wrap brace into a react component
+- `datacamp/ace-builds` is the `/build` folder of `datacamp/ace`. It contains the packaged version of `datacamp/ace`.
+- `datacamp/brace` is a the browser compatible version of `datacamp/ace`. It relies on `datacamp/ace-builds` and browserifies it.
+- `datacamp/react-ace` is a react wrapper around `datacamp/brace`. It simply wraps brace into a react component.
 
 ## Branches
 - The four repos above are forked, in order to be able to bring up update from the upstream, the master branch is left unchanged. 
@@ -14,8 +14,11 @@
 
 1. Make your changes on `datacamp/ace`, bump the version number, commit and tag.
 2. Build your new version with `make build`
-    - This will build your version into `./build` which is a git submodules that should be configured to point to `datacamp/ace-builds`
-    - bump version number, commit and tag.
+    - This will build your version into `./build`.
+    - This folder is a git submodule that should be configured to point to `datacamp/ace-builds`.
+    - Commit the changes in `./build` to `datacamp/ace-builds`
+    - Bump the version number in the `./build` folder and commit to `datacamp/ace-builds.
+    - Make a release of `datacamp/ace-builds`.
 3. Update `datacamp/brace` by running `npm run update`, this will pull the latest `datacamp/ace-builds` and browserify it
     - bump version number, commit and tag.
 4. Update `datacamp/react-ace` to use the latest `datacamp/brace`
