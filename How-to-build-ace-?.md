@@ -13,12 +13,32 @@
 ## How to build
 
 1. Make your changes on `datacamp/ace`, bump the version number, commit and tag.
-2. Build your new version with `make build`
-    - This will build your version into `./build`.
-    - This folder is a git submodule that should be configured to point to `datacamp/ace-builds`.
-    - Commit the changes in `./build` to `datacamp/ace-builds`
-    - Bump the version number in the `./build` folder and commit to `datacamp/ace-builds.
-    - Make a release of `datacamp/ace-builds`.
-3. Update `datacamp/brace` by running `npm run update`, this will pull the latest `datacamp/ace-builds` and browserify it
-    - bump version number, commit and tag.
-4. Update `datacamp/react-ace` to use the latest `datacamp/brace`
+
+2. The `build` folder of `datacamp/ace` is a git submodule. Make sure it's properly set up. If it's not, do:
+
+```
+rm -rf build
+git submodule add --push git@github.com:datacamp/ace-builds.git build
+```
+
+3. Build your new version with `make build`:
+
+```
+# checkout correct branch in submodule
+cd build
+git checkout master-dc
+
+# build
+cd ..
+make build
+
+# go back to submodule to commit and push
+cd build
+# update the version in the build folder (set it to same as ace)
+git commit -am 'build ace version x.y.z-dc'
+git submodule update --remote --rebase
+git push origin master-dc
+```
+
+4. Update `datacamp/brace` by running `npm run update`, this will pull the latest `datacamp/ace-builds` and browserify it. Bump version number, commit and tag.
+5. Update `datacamp/react-ace` to use the latest `datacamp/brace`. Bump version number, commit and tag.
