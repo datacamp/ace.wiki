@@ -40,5 +40,9 @@ git submodule update --remote --rebase
 git push origin master-dc
 ```
 
-4. Update `datacamp/brace` by running `npm run update`, this will pull the latest `datacamp/ace-builds` and browserify it. Bump version number, commit and tag.
+4. Update `datacamp/brace`:
+   - Run `npm install` if you haven't yet
+   - In `build/update.js`, update `aceTag` to the new version.
+   - Run `npm run update`; this will pull the release you just specified, and browserify it. Bump version number, commit and tag.
+
 5. Update `datacamp/react-ace` to use the latest `datacamp/brace`. Bump version number, commit and tag.
