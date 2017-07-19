@@ -46,3 +46,5 @@ git push origin master-dc
    - Run `npm run update`; this will pull the release you just specified, and browserify it. Bump version number, commit and tag.
 
 5. Update `datacamp/react-ace` to use the latest `datacamp/brace`. Bump version number, commit and tag.
+
+6. Update `package.json` in campus-app; bump versions of `brace` and `react-ace` according to the releases you set.
