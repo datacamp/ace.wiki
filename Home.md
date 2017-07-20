@@ -1,1 +1,1 @@
-Welcome to the ace wiki!
+Nothing to see here.
